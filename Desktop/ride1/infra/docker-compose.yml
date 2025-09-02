@@ -1,0 +1,19 @@
+version: '3.9'
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+  db:
+    # Optional: PostGIS container (mapped to 5433 to avoid conflict with local Postgres 5432)
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ride
+      POSTGRES_USER: ride
+      POSTGRES_PASSWORD: ride
+    ports:
+      - '5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
